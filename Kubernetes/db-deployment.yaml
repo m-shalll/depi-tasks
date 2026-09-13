@@ -2,28 +2,25 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   labels:
-    app: db
+    app: mysql
   name: db
 spec:
   replicas: 1
   selector:
     matchLabels:
-      app: db
+      app: mysql
   strategy: {}
   template:
     metadata:
       labels:
-        app: db
+        app: mysql
     spec:
       containers:
       - image: mariadb:lts
         name: mariadb
-        env:
-          - name: MYSQL_ROOT_PASSWORD
-            value: admin
-
-          - name: MYSQL_DATABASE
-            value: mysql
+        envFrom:
+          - configMapRef:
+              name: app-config
 status: {}
 
           

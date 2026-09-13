@@ -19,11 +19,7 @@ spec:
           image: mmshalll/depi:php-app
           ports:
             - containerPort: 80
-          env:
-            - name: MYSQL_HOST
-              value: mysql
-            - name: MYSQL_ROOT_PASSWORD
-              value: admin
-            - name: MYSQL_DATABASE
-              value: mysql
+          envFrom:
+            - configMapRef:
+                name: app-config
       
