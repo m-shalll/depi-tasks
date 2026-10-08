@@ -5,6 +5,7 @@ services:
       - "9090:9090"
     volumes:
       - ./prometheus.yml:/etc/prometheus/prometheus.yml
+      - ./alerting_rules.yml:/etc/prometheus/alerting_rules.yml
 
   alertmanager:
     image: prom/alertmanager
@@ -12,3 +13,4 @@ services:
       - "9093:9093"
     volumes:
       - ./alertmanager.yml:/etc/alertmanager/alertmanager.yml
+      - ./.telegram_bot_token:/etc/alertmanager/.telegram_bot_token

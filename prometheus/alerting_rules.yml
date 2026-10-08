@@ -1,0 +1,11 @@
+groups:
+  - name: test-alerts
+    rules:
+      - alert: PrometheusTestAlert
+        expr: vector(1)
+        for: 10s
+        labels:
+          severity: warning
+        annotations:
+          summary: "Prometheus test alert"
+          description: "This is a test alert from Prometheus."

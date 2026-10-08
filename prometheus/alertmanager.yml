@@ -2,7 +2,11 @@ global:
   resolve_timeout: 5m
 
 route:
-  receiver: default
+  receiver: telegram
 
 receivers:
-  - name: default
+  - name: telegram
+    telegram_configs:
+      - bot_token_file: /etc/alertmanager/.telegram_bot_token
+        chat_id: 5661128996
+        send_resolved: true
